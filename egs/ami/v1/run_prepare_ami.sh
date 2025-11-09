@@ -25,7 +25,7 @@ if [ $stage -le 0 ]; then
     echo "Stage 0: Prepare all AMI kaldi-style datasets"
     # Download and prepare the AMI corpus if not already present.
     if [ ! -d "${AMI_CORPUS_DIR}" ] || [ -z "$(ls -A "${AMI_CORPUS_DIR}")" ]; then
-        local/download_and_untar.sh || exit 1
+        ./download_and_untar.sh || exit 1
     else
         echo "AMI corpus found in ${AMI_CORPUS_DIR}. Skipping download."
     fi
